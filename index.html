@@ -30,24 +30,29 @@
   .erro{color:#fca5a5;font-size:14px;min-height:20px;margin-bottom:6px}
   .espaco{flex:1}
   /* ligação */
-  #t2{background:radial-gradient(120% 80% at 50% 0%,#12301f 0%,#08100c 70%);align-items:center;text-align:center}
-  .avatar{width:112px;height:112px;border-radius:50%;background:var(--verde);display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:800;margin:30px auto 14px;overflow:hidden;border:3px solid #1f4d33}
-  .avatar img{width:100%;height:100%;object-fit:cover}
-  .quem{font-size:22px;font-weight:700}
-  .org{font-size:14px;color:var(--mudo);margin-top:2px}
-  .timer{font-size:18px;color:var(--mudo);margin:10px 0 18px;font-variant-numeric:tabular-nums}
-  .onda{display:flex;gap:4px;align-items:center;justify-content:center;height:46px;margin-bottom:18px}
+  #t2{background:radial-gradient(120% 80% at 50% 0%,#12301f 0%,#08100c 70%);align-items:center;text-align:center;padding-bottom:0}
+  .avwrap{position:relative;width:104px;height:104px;margin:22px auto 12px;flex:none}
+  .pulse{position:absolute;inset:0;border-radius:50%;border:3px solid rgba(22,163,74,.7);opacity:0;pointer-events:none}
+  .ring .pulse{animation:pulso 1.4s ease-out infinite}
+  .ring .pulse.p2{animation-delay:.7s}
+  @keyframes pulso{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.55);opacity:0}}
+  .avatar{position:relative;width:104px;height:104px;border-radius:50%;background:var(--verde);display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:800;border:3px solid #1f4d33;box-sizing:border-box}
+  .avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+  .quem{font-size:21px;font-weight:700}
+  .org{font-size:13px;color:var(--mudo);margin-top:2px}
+  .timer{font-size:17px;color:var(--mudo);margin:8px 0 12px;font-variant-numeric:tabular-nums}
+  .onda{display:flex;gap:4px;align-items:center;justify-content:center;height:40px;margin-bottom:12px;flex:none}
   .onda i{display:block;width:5px;height:10px;border-radius:3px;background:var(--verde);animation:o 1s ease-in-out infinite}
-  @keyframes o{0%,100%{height:8px}50%{height:40px}}
-  .legenda{font-size:21px;line-height:1.4;min-height:200px;width:100%;text-align:left}
-  .legenda p{opacity:0;transform:translateY(6px);transition:all .5s;margin-bottom:10px}
+  @keyframes o{0%,100%{height:8px}50%{height:34px}}
+  .legenda{font-size:19px;line-height:1.38;width:100%;text-align:left;flex:1 0 auto}
+  .legenda p{opacity:0;transform:translateY(6px);transition:all .5s;margin-bottom:8px}
   .legenda p.on{opacity:1;transform:none}
-  .legenda .nome{color:var(--ouro);font-weight:800}
-  .duo{display:flex;gap:12px;width:100%}.duo .btn{flex:1}
-  .ring .avatar{animation:pulso 1.2s ease-out infinite}
-  @keyframes pulso{0%{box-shadow:0 0 0 0 rgba(22,163,74,.55)}100%{box-shadow:0 0 0 26px rgba(22,163,74,0)}}
   .oculto{visibility:hidden}
-  .aviso{font-size:12px;color:#6f8578;margin:8px 0 12px}
+  .acoes{position:sticky;bottom:0;width:calc(100% + 44px);margin:0 -22px;padding:14px 22px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(to bottom,rgba(8,16,12,0),#08100c 28%);z-index:5}
+  .aviso{font-size:11px;color:#6f8578;margin:0 0 8px}
+  .duo{display:flex;gap:12px;width:100%}.duo .btn{flex:1}
+  .btn.link{background:transparent;color:var(--mudo);border:1px solid #2a3d32;font-size:15px;font-weight:600;margin-top:10px;padding:13px 16px}
+  @media (max-height:700px){.avwrap,.avatar{width:84px;height:84px}.avwrap{margin:12px auto 8px}.legenda{font-size:17px}.quem{font-size:19px}}
   /* destino */
   #t3 h1{margin-top:8px}
   ul.lista{list-style:none;margin:6px 0 22px}
@@ -68,14 +73,14 @@
     <input type="text" id="nome" maxlength="30" autocomplete="given-name" placeholder="Ex.: Maria" inputmode="text">
     <div class="erro" id="erro"></div>
     <button class="btn v" id="btnReceber">Receber a ligação</button>
-    <button class="btn s" id="btnPular1">Pular a ligação e falar no WhatsApp</button>
+    <a class="btn s" id="btnPular1" href="#" rel="noopener">Pular a ligação e ir direto para o WhatsApp</a>
     <div class="espaco"></div>
     <div class="rodape">Ao continuar, você ouve uma mensagem gravada de marketing. Ela simula uma chamada, mas não é uma ligação real de telefone.</div>
   </section>
 
   <!-- 2. LIGAÇÃO (simulação) -->
   <section class="tela" id="t2">
-    <div class="avatar" id="avatar"><span>A</span></div>
+    <div class="avwrap"><span class="pulse"></span><span class="pulse p2"></span><div class="avatar" id="avatar"><span>A</span></div></div>
     <div class="quem">Adriano Moitinho</div>
     <div class="org">AmoLógica · Licenciado iGreen Energy</div>
     <div class="timer" id="timer">Chamada recebida</div>
@@ -88,13 +93,15 @@
       <p>O desconto muda de caso para caso, por isso eu analiso a sua conta antes.</p>
       <p>Você só precisa de uma foto da fatura. Já te mostro como começar.</p>
     </div>
-    <div class="espaco"></div>
-    <div class="aviso">Mensagem gravada de marketing. Simulação de chamada.</div>
-    <div class="duo" id="duoAtender">
-      <button class="btn r" id="btnRecusar">Recusar</button>
-      <button class="btn v" id="btnAtender">Atender</button>
+    <div class="acoes">
+      <div class="aviso">Mensagem gravada de marketing. Simulação de chamada.</div>
+      <div class="duo" id="duoAtender">
+        <button class="btn r" id="btnRecusar">Recusar</button>
+        <button class="btn v" id="btnAtender">Atender</button>
+      </div>
+      <button class="btn r" id="btnDesligar" style="display:none">Desligar e continuar</button>
+      <a class="btn link" id="btnPular2" href="#" rel="noopener">Pular ligação e ir direto para o WhatsApp</a>
     </div>
-    <button class="btn r" id="btnDesligar" style="display:none">Desligar e continuar</button>
     <audio id="audio" preload="auto" src="ligacao-igreen.mp3"></audio>
   </section>
 
@@ -144,34 +151,41 @@
   function aplicaNome(){
     document.querySelectorAll("[data-nome]").forEach(function(el){ el.textContent = nome || (el.closest("#t3") ? "Você" : "você"); });
     $("btnZap").href = "https://wa.me/" + WHATS + "?text=" + encodeURIComponent(MSG(nome));
-    var inicial = $("avatar").querySelector("span");
+    $("btnPular1").href = $("btnPular2").href = $("btnZap").href;
   }
 
   // foto opcional: coloque foto.jpg na mesma pasta
   var img = new Image();
-  img.onload = function(){ $("avatar").innerHTML = ""; $("avatar").appendChild(img); };
+  img.onload = function(){ var s = $("avatar").querySelector("span"); if (s) s.style.display = "none"; $("avatar").appendChild(img); };
   img.src = "foto.jpg";
 
   function pad(n){ return (n<10?"0":"") + n; }
 
-  // ===== toque de telefone (sintetizado, sem arquivo) =====
+  // ===== toque de telefone (marimba sintetizada, imitação do estilo iPhone; sem arquivo de som) =====
   var ctx = null, toqueId = null, toqueFim = null;
-  function bip(freqs, dur){
-    if (!ctx) return;
-    var g = ctx.createGain(), t0 = ctx.currentTime;
+  function nota(freq, quando, dur, vol){
+    var o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "sine"; o.frequency.value = freq;
+    o2.type = "sine"; o2.frequency.value = freq * 4;           // brilho de madeira
+    var g2 = ctx.createGain(); g2.gain.value = 0.18; o2.connect(g2); g2.connect(g);
+    o.connect(g); g.connect(ctx.destination);
+    var t0 = ctx.currentTime + quando;
     g.gain.setValueAtTime(0.0001, t0);
-    g.gain.exponentialRampToValueAtTime(0.28, t0 + 0.02);
-    g.gain.setValueAtTime(0.28, t0 + dur - 0.04);
+    g.gain.exponentialRampToValueAtTime(vol, t0 + 0.006);
     g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-    g.connect(ctx.destination);
-    freqs.forEach(function(f){ var o = ctx.createOscillator(); o.type = "sine"; o.frequency.value = f; o.connect(g); o.start(t0); o.stop(t0 + dur + 0.02); });
+    o.start(t0); o2.start(t0); o.stop(t0 + dur + 0.05); o2.stop(t0 + dur + 0.05);
   }
-  function ciclo(){ bip([880,1320], 0.22); setTimeout(function(){ bip([880,1320], 0.22); }, 330); setTimeout(function(){ bip([880,1320], 0.22); }, 660); setTimeout(function(){ bip([880,1320], 0.22); }, 990); }
+  function ciclo(){
+    if (!ctx) return;
+    // frase rápida de notas repetidas e subindo, como o toque padrão de celular
+    var seq = [784,988,1175,988,784,988,1175,988,784,988,1175,1319,1175,988,784,988];
+    seq.forEach(function(f,i){ nota(f, i*0.105, 0.42, 0.30 - (i%4===0?0:0.07)); });
+  }
   function iniciaToque(){
     try { var AC = window.AudioContext || window.webkitAudioContext; if (AC) { ctx = ctx || new AC(); if (ctx.state === "suspended") ctx.resume(); } } catch(e){ ctx = null; }
-    ciclo(); toqueId = setInterval(ciclo, 2200);
-    try { if (navigator.vibrate) navigator.vibrate([400,200,400,1200,400,200,400]); } catch(e){}
-    toqueFim = setTimeout(paraToque, 25000);
+    ciclo(); toqueId = setInterval(ciclo, 2900);
+    try { if (navigator.vibrate) navigator.vibrate([500,250,500,1400,500,250,500]); } catch(e){}
+    toqueFim = setTimeout(paraToque, 30000);
   }
   function paraToque(){ clearInterval(toqueId); clearTimeout(toqueFim); toqueId = null; try { if (navigator.vibrate) navigator.vibrate(0); } catch(e){} }
 
@@ -235,8 +249,9 @@
   $("nome").addEventListener("keydown", function(e){ if (e.key === "Enter") $("btnReceber").click(); });
   $("btnPular1").addEventListener("click", function(){
     var n = capital(limpaNome($("nome").value)); if (n) nome = n;
-    aplicaNome(); mostra("t3");
+    aplicaNome(); this.href = $("btnZap").href;      // vai direto para o WhatsApp
   });
+  $("btnPular2").addEventListener("click", function(){ paraLigacao(); });
   $("btnDesligar").addEventListener("click", fim);
   $("btnAtender").addEventListener("click", iniciaLigacao);
   $("btnRecusar").addEventListener("click", fim);
