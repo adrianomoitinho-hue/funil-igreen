@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Conta de luz com a iGreen | AmoLógica</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{--verde:#16a34a;--verde2:#15803d;--escuro:#0b1410;--card:#13211a;--texto:#f3f7f4;--mudo:#9fb3a7;--ouro:#facc15;--verm:#dc2626}
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--escuro);color:var(--texto);display:flex;justify-content:center}
+  .app{width:100%;max-width:460px;min-height:100dvh;position:relative;overflow:hidden}
+  .tela{position:absolute;inset:0;display:none;flex-direction:column;padding:28px 22px calc(24px + env(safe-area-inset-bottom));overflow-y:auto}
+  .tela.ativa{display:flex}
+  .marca{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mudo);text-align:center;margin-bottom:auto;padding-bottom:18px}
+  .marca b{color:var(--ouro)}
+  h1{font-size:30px;line-height:1.15;font-weight:800;margin-bottom:12px}
+  h1 em{font-style:normal;color:var(--ouro)}
+  p.sub{font-size:17px;line-height:1.45;color:var(--mudo);margin-bottom:22px}
+  label{font-size:14px;color:var(--mudo);margin-bottom:6px}
+  input[type=text]{width:100%;font-size:22px;padding:16px 16px;border-radius:14px;border:2px solid #2a3d32;background:var(--card);color:var(--texto);outline:none;margin-bottom:14px}
+  input[type=text]:focus{border-color:var(--verde)}
+  .btn{width:100%;border:0;border-radius:14px;padding:18px 16px;font-size:19px;font-weight:700;cursor:pointer;display:block;text-align:center;text-decoration:none;color:#fff}
+  .btn.v{background:var(--verde)}
+  .btn.v:active{background:var(--verde2)}
+  .btn.s{background:transparent;color:var(--mudo);border:1px solid #2a3d32;font-size:16px;font-weight:600;margin-top:12px}
+  .btn.r{background:var(--verm)}
+  .rodape{font-size:12px;line-height:1.45;color:#6f8578;margin-top:22px;text-align:center}
+  .erro{color:#fca5a5;font-size:14px;min-height:20px;margin-bottom:6px}
+  .espaco{flex:1}
+  /* ligação */
+  #t2{background:radial-gradient(120% 80% at 50% 0%,#12301f 0%,#08100c 70%);align-items:center;text-align:center}
+  .avatar{width:112px;height:112px;border-radius:50%;background:var(--verde);display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:800;margin:30px auto 14px;overflow:hidden;border:3px solid #1f4d33}
+  .avatar img{width:100%;height:100%;object-fit:cover}
+  .quem{font-size:22px;font-weight:700}
+  .org{font-size:14px;color:var(--mudo);margin-top:2px}
+  .timer{font-size:18px;color:var(--mudo);margin:10px 0 18px;font-variant-numeric:tabular-nums}
+  .onda{display:flex;gap:4px;align-items:center;justify-content:center;height:46px;margin-bottom:18px}
+  .onda i{display:block;width:5px;height:10px;border-radius:3px;background:var(--verde);animation:o 1s ease-in-out infinite}
+  @keyframes o{0%,100%{height:8px}50%{height:40px}}
+  .legenda{font-size:21px;line-height:1.4;min-height:200px;width:100%;text-align:left}
+  .legenda p{opacity:0;transform:translateY(6px);transition:all .5s;margin-bottom:10px}
+  .legenda p.on{opacity:1;transform:none}
+  .legenda .nome{color:var(--ouro);font-weight:800}
+  .duo{display:flex;gap:12px;width:100%}.duo .btn{flex:1}
+  .ring .avatar{animation:pulso 1.2s ease-out infinite}
+  @keyframes pulso{0%{box-shadow:0 0 0 0 rgba(22,163,74,.55)}100%{box-shadow:0 0 0 26px rgba(22,163,74,0)}}
+  .oculto{visibility:hidden}
+  .aviso{font-size:12px;color:#6f8578;margin:8px 0 12px}
+  /* destino */
+  #t3 h1{margin-top:8px}
+  ul.lista{list-style:none;margin:6px 0 22px}
+  ul.lista li{background:var(--card);border-radius:12px;padding:14px 14px 14px 46px;margin-bottom:10px;font-size:17px;line-height:1.35;position:relative}
+  ul.lista li:before{content:"";position:absolute;left:16px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--verde)}
+  .mini{font-size:12px;color:#7d9185;line-height:1.5;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- 1. PORTA -->
+  <section class="tela ativa" id="t1">
+    <div class="marca">AmoLógica <b>·</b> iGreen Energia</div>
+    <h1>Escreva seu primeiro nome. Gravei um recado rápido sobre a <em>sua conta de luz</em>.</h1>
+    <p class="sub">Leva 30 segundos. Sem cadastro, sem e-mail.</p>
+    <label for="nome">Seu primeiro nome</label>
+    <input type="text" id="nome" maxlength="30" autocomplete="given-name" placeholder="Ex.: Maria" inputmode="text">
+    <div class="erro" id="erro"></div>
+    <button class="btn v" id="btnReceber">Receber a ligação</button>
+    <button class="btn s" id="btnPular1">Pular a ligação e falar no WhatsApp</button>
+    <div class="espaco"></div>
+    <div class="rodape">Ao continuar, você ouve uma mensagem gravada de marketing. Ela simula uma chamada, mas não é uma ligação real de telefone.</div>
+  </section>
+
+  <!-- 2. LIGAÇÃO (simulação) -->
+  <section class="tela" id="t2">
+    <div class="avatar" id="avatar"><span>A</span></div>
+    <div class="quem">Adriano Moitinho</div>
+    <div class="org">AmoLógica · Licenciado iGreen Energy</div>
+    <div class="timer" id="timer">Chamada recebida</div>
+    <div class="onda" aria-hidden="true">
+      <i style="animation-delay:0s"></i><i style="animation-delay:.1s"></i><i style="animation-delay:.2s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.15s"></i><i style="animation-delay:.25s"></i><i style="animation-delay:.05s"></i><i style="animation-delay:.35s"></i><i style="animation-delay:.12s"></i><i style="animation-delay:.22s"></i><i style="animation-delay:.32s"></i><i style="animation-delay:.02s"></i>
+    </div>
+    <div class="legenda" id="legenda">
+      <p>Fala, tudo bem? Aqui é o Adriano, da AmoLógica-iGreen.</p>
+      <p>Rapidinho: dá para reduzir a sua conta de luz de <b>5% até 28%</b>, sem obra, sem investimento e 100% online.</p>
+      <p>O desconto muda de caso para caso, por isso eu analiso a sua conta antes.</p>
+      <p>Você só precisa de uma foto da fatura. Já te mostro como começar.</p>
+    </div>
+    <div class="espaco"></div>
+    <div class="aviso">Mensagem gravada de marketing. Simulação de chamada.</div>
+    <div class="duo" id="duoAtender">
+      <button class="btn r" id="btnRecusar">Recusar</button>
+      <button class="btn v" id="btnAtender">Atender</button>
+    </div>
+    <button class="btn r" id="btnDesligar" style="display:none">Desligar e continuar</button>
+    <audio id="audio" preload="auto" src="ligacao-igreen.mp3"></audio>
+  </section>
+
+  <!-- 3. DESTINO -->
+  <section class="tela" id="t3">
+    <div class="marca">AmoLógica <b>·</b> iGreen Energia</div>
+    <h1><span data-nome>Você</span>, vamos analisar a sua <em>conta de luz</em>?</h1>
+    <p class="sub">É rápido e feito pelo WhatsApp.</p>
+    <ul class="lista">
+      <li>Desconto de 5% até 28%* na conta de luz</li>
+      <li>Sem obra e sem investimento</li>
+      <li>100% online, pelo WhatsApp</li>
+    </ul>
+    <a class="btn v" id="btnZap" href="#" rel="noopener">Chamar no WhatsApp</a>
+    <div class="espaco"></div>
+    <div class="mini">*O percentual varia conforme cada caso e só é confirmado após a análise da sua fatura. Resultados variam.<br>Adriano Moitinho, Licenciado Autorizado iGreen Energy (ID 147551).</div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  // ===== CONFIGURAÇÃO =====
+  var WHATS = "5571936180463";                 // WhatsApp de atendimento iGreen
+  var DURACAO_PADRAO = 30;
+  var MARCAS = [0.3, 4.3, 14.7, 19.8];          // segundos em que cada linha da legenda entra                     // segundos, usado se não houver áudio
+  var MSG = function(n){ return n ? ("Oi! Sou " + n + ". Vim pela ligação e quero analisar minha conta de luz.") : "Oi! Vim pela página e quero analisar minha conta de luz."; };
+  // ========================
+
+  var $ = function(id){ return document.getElementById(id); };
+  var nome = "";
+  var timerId = null, legendaIds = [], segundos = 0;
+
+  function limpaNome(v){ return (v||"").replace(/[^A-Za-zÀ-ÿ' -]/g,"").trim().split(/\s+/)[0].slice(0,20); }
+  function capital(v){ return v ? v.charAt(0).toUpperCase() + v.slice(1).toLowerCase() : v; }
+
+  // nome vindo da URL (?nome=Maria)
+  try {
+    var q = new URLSearchParams(location.search).get("nome");
+    if (q) { nome = capital(limpaNome(q)); $("nome").value = nome; }
+  } catch(e){}
+
+  function mostra(id){
+    ["t1","t2","t3"].forEach(function(t){ $(t).classList.toggle("ativa", t === id); });
+    window.scrollTo(0,0);
+  }
+  function aplicaNome(){
+    document.querySelectorAll("[data-nome]").forEach(function(el){ el.textContent = nome || (el.closest("#t3") ? "Você" : "você"); });
+    $("btnZap").href = "https://wa.me/" + WHATS + "?text=" + encodeURIComponent(MSG(nome));
+    var inicial = $("avatar").querySelector("span");
+  }
+
+  // foto opcional: coloque foto.jpg na mesma pasta
+  var img = new Image();
+  img.onload = function(){ $("avatar").innerHTML = ""; $("avatar").appendChild(img); };
+  img.src = "foto.jpg";
+
+  function pad(n){ return (n<10?"0":"") + n; }
+
+  // ===== toque de telefone (sintetizado, sem arquivo) =====
+  var ctx = null, toqueId = null, toqueFim = null;
+  function bip(freqs, dur){
+    if (!ctx) return;
+    var g = ctx.createGain(), t0 = ctx.currentTime;
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(0.28, t0 + 0.02);
+    g.gain.setValueAtTime(0.28, t0 + dur - 0.04);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    g.connect(ctx.destination);
+    freqs.forEach(function(f){ var o = ctx.createOscillator(); o.type = "sine"; o.frequency.value = f; o.connect(g); o.start(t0); o.stop(t0 + dur + 0.02); });
+  }
+  function ciclo(){ bip([880,1320], 0.22); setTimeout(function(){ bip([880,1320], 0.22); }, 330); setTimeout(function(){ bip([880,1320], 0.22); }, 660); setTimeout(function(){ bip([880,1320], 0.22); }, 990); }
+  function iniciaToque(){
+    try { var AC = window.AudioContext || window.webkitAudioContext; if (AC) { ctx = ctx || new AC(); if (ctx.state === "suspended") ctx.resume(); } } catch(e){ ctx = null; }
+    ciclo(); toqueId = setInterval(ciclo, 2200);
+    try { if (navigator.vibrate) navigator.vibrate([400,200,400,1200,400,200,400]); } catch(e){}
+    toqueFim = setTimeout(paraToque, 25000);
+  }
+  function paraToque(){ clearInterval(toqueId); clearTimeout(toqueFim); toqueId = null; try { if (navigator.vibrate) navigator.vibrate(0); } catch(e){} }
+
+  // 1) tela "chamada recebida": toca e espera o usuário atender
+  function chamando(){
+    mostra("t2");
+    $("t2").classList.add("ring");
+    $("timer").textContent = "Chamada recebida";
+    document.querySelector(".onda").classList.add("oculto");
+    $("legenda").classList.add("oculto");
+    $("duoAtender").style.display = "flex"; $("btnDesligar").style.display = "none";
+    document.querySelectorAll("#legenda p").forEach(function(p){ p.classList.remove("on"); });
+    // prepara o áudio dentro do gesto do toque (necessário no iPhone)
+    try { var a = $("audio"); a.muted = true; var pr = a.play(); if (pr && pr.then) pr.then(function(){ a.pause(); a.currentTime = 0; a.muted = false; }).catch(function(){ a.muted = false; }); else { a.pause(); a.muted = false; } } catch(e){}
+    iniciaToque();
+  }
+
+  // 2) usuário atendeu: voz + legendas
+  function iniciaLigacao(){
+    paraToque();
+    $("t2").classList.remove("ring");
+    document.querySelector(".onda").classList.remove("oculto");
+    $("legenda").classList.remove("oculto");
+    $("duoAtender").style.display = "none"; $("btnDesligar").style.display = "block";
+    var ps = document.querySelectorAll("#legenda p");
+    segundos = 0; $("timer").textContent = "00:00";
+    var au = $("audio"), temAudio = false;
+    var total = DURACAO_PADRAO;
+    au.currentTime = 0; au.muted = false;
+    function agenda(){
+      var passo = total / (ps.length + 0.6);
+      var esc = total / 25.2;   // marcas medidas no áudio gravado (25,2 s)
+      ps.forEach(function(p,i){
+        var ms = (temAudio && MARCAS.length === ps.length) ? MARCAS[i]*esc*1000 : 400 + i*passo*1000;
+        legendaIds.push(setTimeout(function(){ p.classList.add("on"); }, ms));
+      });
+      legendaIds.push(setTimeout(fim, (total+1)*1000));
+    }
+    var p = au.play();
+    if (p && p.then) {
+      p.then(function(){
+        temAudio = true;
+        total = (isFinite(au.duration) && au.duration > 3) ? Math.min(au.duration, 45) : DURACAO_PADRAO;
+        agenda();
+      }).catch(function(){ agenda(); });
+    } else { agenda(); }
+    au.onerror = function(){ /* sem áudio: segue só com texto */ };
+    timerId = setInterval(function(){ segundos++; $("timer").textContent = pad(Math.floor(segundos/60)) + ":" + pad(segundos%60); }, 1000);
+  }
+  function paraLigacao(){
+    paraToque(); clearInterval(timerId); legendaIds.forEach(clearTimeout); legendaIds = [];
+    try { $("audio").pause(); } catch(e){}
+  }
+  function fim(){ paraLigacao(); aplicaNome(); mostra("t3"); }
+
+  $("btnReceber").addEventListener("click", function(){
+    var n = capital(limpaNome($("nome").value));
+    if (!n) { $("erro").textContent = "Digite seu primeiro nome para continuar."; $("nome").focus(); return; }
+    $("erro").textContent = ""; nome = n; aplicaNome(); chamando();
+  });
+  $("nome").addEventListener("keydown", function(e){ if (e.key === "Enter") $("btnReceber").click(); });
+  $("btnPular1").addEventListener("click", function(){
+    var n = capital(limpaNome($("nome").value)); if (n) nome = n;
+    aplicaNome(); mostra("t3");
+  });
+  $("btnDesligar").addEventListener("click", fim);
+  $("btnAtender").addEventListener("click", iniciaLigacao);
+  $("btnRecusar").addEventListener("click", fim);
+  aplicaNome();
+})();
+</script>
+</body>
+</html>
